@@ -1,0 +1,4 @@
+cd %USERPROFILE%\Documents
+git clone https://github.com/Albukh1980/AL_Github.git
+cd AL_Github
+dir
