@@ -2,3 +2,21 @@ cd %USERPROFILE%\Documents
 git clone https://github.com/Albukh1980/AL_Github.git
 cd AL_Github
 dir
+
+from pathlib import Path
+import subprocess
+import sys
+
+venv_python = Path(".venv/bin/python")
+if not venv_python.exists():
+    subprocess.check_call([sys.executable, "-m", "venv", ".venv"])
+
+subprocess.check_call([str(venv_python), "-m", "pip", "install", "--upgrade", "pip"])
+
+requirements = Path("requirements.txt")
+if requirements.exists():
+    subprocess.check_call([
+        str(venv_python), "-m", "pip", "install", "-r", str(requirements)
+    ])
+
+print("Environment ready. Activate it with: source .venv/bin/activate")
