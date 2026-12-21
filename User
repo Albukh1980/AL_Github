@@ -20,3 +20,7 @@ if requirements.exists():
     ])
 
 print("Environment ready. Activate it with: source .venv/bin/activate")
+
+py -m venv .venv
+.venv\Scripts\activate
+py main.py
